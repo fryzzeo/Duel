@@ -15,4 +15,15 @@
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
+  <script>
+  Object.defineProperty(window, 'devicePixelRatio', { get: () => 1 });
+  const origGetContext = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function(type, attrs) {
+    const ctx = origGetContext.call(this, type, attrs);
+    if (type === '2d' && ctx) {
+      Object.defineProperty(ctx, 'shadowBlur', { set: () => {}, get: () => 0 });
+    }
+    return ctx;
+  };
+  </script>
 </html>
