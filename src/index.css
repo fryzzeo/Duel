@@ -244,8 +244,8 @@
     display: none;
   }
 }
-* {
-  backdrop-filter: none !important;
+
+{  backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   box-shadow: none !important;
   filter: none !important;
